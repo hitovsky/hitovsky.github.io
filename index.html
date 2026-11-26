@@ -9,14 +9,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Unbounded:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #08080a;
-            --bg-card: #0f0f13;
-            --text-main: #ffffff;
+            --bg: #0d0d10;
+            --bg-card: rgba(20, 20, 25, 0.7);
+            --text-main: #e8e8ec;
             --text-dim: #8a8a93;
-            --accent: #8b5cf6;
-            --accent-hover: #7c3aed;
-            --border: #1f1f27;
-            --border-light: #2a2a35;
+            --accent: #b0b8c0;
+            --accent-glow: rgba(176, 184, 192, 0.3);
+            --border: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(255, 255, 255, 0.2);
+            --snow-color: rgba(255, 255, 255, 0.8);
         }
 
         * { 
@@ -32,26 +33,45 @@
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
-            background-image: 
-                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-            background-size: 50px 50px;
-            background-position: center top;
+            position: relative;
         }
 
-        /* --- Свечение на фоне --- */
-        .glow {
+        /* --- Снегопад на фоне --- */
+        .snow-bg {
             position: fixed;
             top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100vw;
-            height: 100vh;
-            background: radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+            left: 0;
+            width: 100%;
+            height: 100%;
             pointer-events: none;
             z-index: 0;
+            overflow: hidden;
+        }
+        .snow-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 0%, rgba(150, 160, 170, 0.05) 0%, transparent 70%);
+        }
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            background: var(--snow-color);
+            border-radius: 50%;
+            filter: blur(1.5px);
+            opacity: 0.6;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
         }
 
+        /* --- Контент --- */
         .container {
             max-width: 1100px;
             margin: 0 auto;
@@ -67,6 +87,7 @@
             align-items: center;
             padding: 20px 0;
             margin-bottom: 80px;
+            border-bottom: 1px solid var(--border);
         }
         .logo {
             font-family: 'Unbounded', sans-serif;
@@ -74,6 +95,8 @@
             font-size: 20px;
             letter-spacing: 1px;
             text-transform: uppercase;
+            color: var(--accent);
+            text-shadow: 0 0 20px var(--accent-glow);
         }
         .nav-links {
             display: flex;
@@ -93,20 +116,20 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: var(--accent);
-            color: #fff;
+            background: transparent;
+            color: var(--text-main);
             text-decoration: none;
-            padding: 12px 24px;
-            border-radius: 12px;
+            padding: 10px 20px;
+            border: 1px solid var(--border-hover);
+            border-radius: 8px;
             font-size: 14px;
             font-weight: 500;
             transition: all 0.3s ease;
-            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+            backdrop-filter: blur(4px);
         }
         .btn-order:hover {
-            background: var(--accent-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--text-main);
         }
 
         /* --- Hero Section --- */
@@ -117,23 +140,24 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(139, 92, 246, 0.1);
-            border: 1px solid rgba(139, 92, 246, 0.3);
-            color: var(--accent);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            color: var(--text-dim);
             padding: 6px 16px;
             border-radius: 20px;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 500;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
             margin-bottom: 24px;
+            backdrop-filter: blur(4px);
         }
         .status-dot {
             width: 6px;
             height: 6px;
-            background: var(--accent);
+            background: #a0a8b0;
             border-radius: 50%;
-            box-shadow: 0 0 10px var(--accent);
+            box-shadow: 0 0 8px rgba(160, 168, 176, 0.8);
         }
         .hero h1 {
             font-size: 64px;
@@ -141,11 +165,13 @@
             line-height: 1.1;
             margin-bottom: 24px;
             letter-spacing: -0.02em;
+            color: #fff;
         }
         .hero h1 span {
-            color: var(--accent);
             font-family: 'Unbounded', sans-serif;
             font-weight: 700;
+            color: var(--accent);
+            text-shadow: 0 0 30px var(--accent-glow);
         }
         .hero p {
             font-size: 18px;
@@ -155,7 +181,7 @@
         }
         .hero-tags {
             font-family: 'Unbounded', sans-serif;
-            font-size: 12px;
+            font-size: 11px;
             color: var(--text-dim);
             letter-spacing: 2px;
             text-transform: uppercase;
@@ -166,7 +192,7 @@
         }
         .hero-tags span {
             color: var(--accent);
-            opacity: 0.7;
+            opacity: 0.6;
         }
         .hero-buttons {
             display: flex;
@@ -177,17 +203,20 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: var(--accent);
+            background: rgba(255, 255, 255, 0.05);
             color: #fff;
             text-decoration: none;
             padding: 16px 32px;
-            border-radius: 12px;
+            border-radius: 8px;
             font-size: 16px;
             font-weight: 500;
+            border: 1px solid var(--border-hover);
             transition: all 0.3s;
+            backdrop-filter: blur(4px);
         }
         .btn-primary:hover {
-            background: var(--accent-hover);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--text-main);
             transform: translateY(-2px);
         }
         .btn-secondary {
@@ -195,21 +224,20 @@
             align-items: center;
             gap: 8px;
             background: transparent;
-            color: #fff;
+            color: var(--text-dim);
             text-decoration: none;
             padding: 16px 32px;
-            border-radius: 12px;
+            border-radius: 8px;
             font-size: 16px;
             font-weight: 500;
-            border: 1px solid var(--border-light);
+            border: 1px solid transparent;
             transition: all 0.3s;
         }
         .btn-secondary:hover {
-            background: var(--bg-card);
-            border-color: var(--text-dim);
+            color: var(--text-main);
         }
 
-        /* --- Секции (Анимация появления) --- */
+        /* --- Секции --- */
         .section {
             margin-bottom: 120px;
             opacity: 0;
@@ -231,13 +259,14 @@
             width: 24px;
             height: 1px;
             background: var(--accent);
+            opacity: 0.5;
         }
         .section-title {
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
             color: var(--text-dim);
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
         }
         .section-title.large {
             font-size: 32px;
@@ -247,12 +276,12 @@
             letter-spacing: 0;
         }
 
-        /* --- Таймлайн (История) --- */
+        /* --- Таймлайн --- */
         .timeline {
             display: flex;
             flex-direction: column;
-            gap: 24px;
-            border-left: 2px solid var(--border);
+            gap: 32px;
+            border-left: 1px solid var(--border);
             padding-left: 32px;
             margin-left: 12px;
         }
@@ -262,26 +291,28 @@
         .timeline-item::before {
             content: '';
             position: absolute;
-            left: -41px;
+            left: -37px;
             top: 6px;
-            width: 16px;
-            height: 16px;
+            width: 9px;
+            height: 9px;
             border-radius: 50%;
-            background: var(--bg);
-            border: 2px solid var(--accent);
+            background: var(--accent);
+            box-shadow: 0 0 12px var(--accent-glow);
         }
         .timeline-year {
             font-family: 'Unbounded', sans-serif;
-            font-size: 14px;
+            font-size: 13px;
             color: var(--accent);
             margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
         .timeline-text {
             font-size: 16px;
             color: var(--text-dim);
         }
 
-        /* --- Услуги (Карточки) --- */
+        /* --- Карточки --- */
         .services-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -290,21 +321,22 @@
         .service-card {
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 20px;
+            border-radius: 16px;
             padding: 32px;
             transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             position: relative;
-            overflow: hidden;
+            backdrop-filter: blur(8px);
         }
         .service-card:hover {
-            border-color: var(--border-light);
+            border-color: var(--border-hover);
             transform: translateY(-4px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            background: rgba(30, 30, 38, 0.8);
         }
         .service-icon {
             width: 48px;
             height: 48px;
-            background: rgba(139, 92, 246, 0.1);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
             border-radius: 12px;
             display: flex;
             align-items: center;
@@ -316,6 +348,7 @@
             font-size: 20px;
             font-weight: 600;
             margin-bottom: 12px;
+            color: #fff;
         }
         .service-card p {
             font-size: 14px;
@@ -335,6 +368,7 @@
         }
         .service-link:hover {
             gap: 10px;
+            color: #fff;
         }
 
         /* --- Преимущества --- */
@@ -350,33 +384,37 @@
             padding: 32px 24px;
             text-align: center;
             transition: all 0.3s;
+            backdrop-filter: blur(4px);
         }
         .feature-card:hover {
-            border-color: var(--accent);
-            background: rgba(139, 92, 246, 0.05);
+            border-color: var(--border-hover);
+            background: rgba(255, 255, 255, 0.02);
         }
         .feature-card h4 {
             font-size: 16px;
             font-weight: 600;
             margin-bottom: 8px;
+            color: #fff;
         }
         .feature-card p {
             font-size: 13px;
             color: var(--text-dim);
         }
 
-        /* --- Контакты (Блок внизу) --- */
+        /* --- Контакты --- */
         .contact-section {
             text-align: center;
             padding: 80px 24px;
-            background: radial-gradient(circle at 50% 100%, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+            background: rgba(20, 20, 25, 0.5);
             border: 1px solid var(--border);
             border-radius: 24px;
+            backdrop-filter: blur(8px);
         }
         .contact-section h2 {
             font-family: 'Unbounded', sans-serif;
             font-size: 36px;
             margin-bottom: 16px;
+            color: #fff;
         }
         .contact-section p {
             color: var(--text-dim);
@@ -404,7 +442,20 @@
             transition: color 0.2s;
         }
         footer a:hover {
-            color: var(--accent);
+            color: #fff;
+        }
+
+        /* --- Снежинки (новогодние детали) --- */
+        .snowflake-icon {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.1);
+            font-size: 20px;
+            pointer-events: none;
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(10deg); }
         }
 
         /* --- Мобильная адаптация --- */
@@ -414,7 +465,7 @@
             .hero p { font-size: 16px; }
             .section-title.large { font-size: 24px; }
             .contact-section h2 { font-size: 28px; }
-            .btn-order { padding: 10px 16px; font-size: 12px; }
+            .btn-order { padding: 8px 14px; font-size: 12px; }
             .hero-buttons { flex-direction: column; }
             .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
         }
@@ -422,20 +473,21 @@
 </head>
 <body>
 
-    <div class="glow"></div>
+    <!-- Фон со снегопадом -->
+    <div class="snow-bg" id="snowBg"></div>
 
     <div class="container">
         
         <!-- Навигация -->
         <nav class="nav">
-            <div class="logo">HITOVSKY</div>
+            <div class="logo">HITOVSKY ❄️</div>
             <div class="nav-links">
                 <a href="#about">Обо мне</a>
                 <a href="#services">Услуги</a>
                 <a href="#contacts">Контакты</a>
             </div>
             <a href="https://t.me/ehgod" target="_blank" class="btn-order">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"></path><path d="M22 2L15 22 11 13 2 9 22 2z"></path></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"></path><path d="M22 2L15 22 11 13 2 9 22 2z"></path></svg>
                 Связаться
             </a>
         </nav>
@@ -454,23 +506,23 @@
             <div class="hero-buttons">
                 <a href="#services" class="btn-primary">
                     Посмотреть услуги 
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                 </a>
                 <a href="https://t.me/ehgod" target="_blank" class="btn-secondary">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"></path><path d="M22 2L15 22 11 13 2 9 22 2z"></path></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"></path><path d="M22 2L15 22 11 13 2 9 22 2z"></path></svg>
                     Написать в Telegram
                 </a>
             </div>
         </section>
 
-        <!-- Обо мне (Таймлайн) -->
+        <!-- Обо мне -->
         <section id="about" class="section">
             <div class="section-header">
                 <span class="section-title">Обо мне</span>
             </div>
             <h2 class="section-title large" style="margin-bottom: 32px;">Моя история</h2>
             <p style="color: var(--text-dim); margin-bottom: 40px; max-width: 700px;">
-                HITOVSKY — разработчик, который начал свой путь в Telegram-разработке с создания простых ботов. За 6 месяцев я освоил работу с API, Telegram Stars и Web Apps, создав несколько успешных проектов.
+                HITOVSKY — разработчик, который начал свой путь в Telegram-разработке 6 месяцев назад. За это время я освоил создание ботов, API-интеграции и Web Apps, запустив несколько успешных проектов.
             </p>
             
             <div class="timeline">
@@ -488,12 +540,12 @@
                 </div>
                 <div class="timeline-item">
                     <div class="timeline-year">Сейчас</div>
-                    <div class="timeline-text">Продолжаю развивать свои проекты и открыт к новым заказам.</div>
+                    <div class="timeline-text">Продолжаю развивать проекты и открыт к новым заказам.</div>
                 </div>
             </div>
         </section>
 
-        <!-- Услуги (Карточки) -->
+        <!-- Услуги -->
         <section id="services" class="section">
             <div class="section-header">
                 <span class="section-title">Услуги</span>
@@ -580,17 +632,17 @@
 
         <!-- Контакты -->
         <section id="contacts" class="contact-section section">
-            <h2>Есть идея?</h2>
+            <h2>Есть идея? ❄️</h2>
             <p>Если тебя заинтересовали мои услуги или есть интересный проект — напиши мне в Telegram. Обсудим детали и найдём подходящее решение.</p>
             <a href="https://t.me/ehgod" target="_blank" class="btn-primary" style="display: inline-flex;">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"></path><path d="M22 2L15 22 11 13 2 9 22 2z"></path></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"></path><path d="M22 2L15 22 11 13 2 9 22 2z"></path></svg>
                 Написать @ehgod
             </a>
         </section>
 
         <!-- Футер -->
         <footer>
-            <span>&copy; 2026 HITOVSKY. Built with code & neon.</span>
+            <span>&copy; 2026 HITOVSKY. Built with code & winter vibes. ❄️</span>
             <div>
                 <a href="https://t.me/+Bddiu90IAKc0YmYy" target="_blank">Telegram Канал</a> · 
                 <a href="https://t.me/ehgod" target="_blank">@ehgod</a>
@@ -598,10 +650,10 @@
         </footer>
     </div>
 
-    <!-- Скрипт для анимации появления секций -->
+    <!-- Скрипт для снегопада и анимации секций -->
     <script>
+        // Анимация появления секций
         const sections = document.querySelectorAll('.section');
-        
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -609,13 +661,28 @@
                     observer.unobserve(entry.target);
                 }
             });
-        }, {
-            threshold: 0.1
-        });
+        }, { threshold: 0.1 });
+        sections.forEach(section => observer.observe(section));
 
-        sections.forEach(section => {
-            observer.observe(section);
-        });
+        // Генерация снегопада
+        const snowBg = document.getElementById('snowBg');
+        const snowflakeCount = 50; // Количество снежинок
+
+        for (let i = 0; i < snowflakeCount; i++) {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            
+            const size = Math.random() * 4 + 1;
+            snowflake.style.width = `${size}px`;
+            snowflake.style.height = `${size}px`;
+            
+            snowflake.style.left = `${Math.random() * 100}%`;
+            snowflake.style.animationDuration = `${Math.random() * 5 + 5}s`;
+            snowflake.style.animationDelay = `${Math.random() * 5}s`;
+            snowflake.style.opacity = Math.random() * 0.5 + 0.2;
+            
+            snowBg.appendChild(snowflake);
+        }
     </script>
 
 </body>
