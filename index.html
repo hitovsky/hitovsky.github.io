@@ -6,16 +6,17 @@
     <title>HITOVSKY | Developer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Unbounded:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #000000;
-            --bg-card: #0a0a0a;
-            --bg-card-hover: #121212;
+            --bg: #08080a;
+            --bg-card: #0f0f13;
             --text-main: #ffffff;
-            --text-dim: #8a8a8e;
-            --border: #222222;
-            --border-hover: #444444;
+            --text-dim: #8a8a93;
+            --accent: #8b5cf6;
+            --accent-hover: #7c3aed;
+            --border: #1f1f27;
+            --border-light: #2a2a35;
         }
 
         * { 
@@ -27,434 +28,595 @@
         body {
             background-color: var(--bg);
             color: var(--text-main);
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Inter', sans-serif;
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
-            min-height: 100vh;
-            background-image: radial-gradient(circle at 50% 0%, #151515 0%, #000000 60%);
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            background-position: center top;
+        }
+
+        /* --- Свечение на фоне --- */
+        .glow {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
         }
 
         .container {
-            max-width: 900px;
+            max-width: 1100px;
             margin: 0 auto;
-            padding: 80px 24px;
+            padding: 40px 24px;
+            position: relative;
+            z-index: 1;
         }
 
         /* --- Навигация --- */
         .nav {
             display: flex;
-            justify-content: flex-end;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
             margin-bottom: 80px;
         }
-        .contact-link {
+        .logo {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            font-size: 14px;
+            color: var(--text-dim);
+        }
+        .nav-links a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+        .btn-order {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            color: var(--text-main);
+            background: var(--accent);
+            color: #fff;
             text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 12px;
             font-size: 14px;
             font-weight: 500;
-            padding: 10px 20px;
-            border: 1px solid var(--border);
-            border-radius: 30px;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            background: rgba(10, 10, 10, 0.5);
-            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
         }
-        .contact-link:hover {
-            background: #fff;
-            color: #000;
-            border-color: #fff;
+        .btn-order:hover {
+            background: var(--accent-hover);
             transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(255,255,255,0.1);
-        }
-        .contact-link svg {
-            width: 16px;
-            height: 16px;
-            fill: currentColor;
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
         }
 
-        /* --- Профиль (Hero) --- */
-        .profile {
-            margin-bottom: 100px;
-            animation: fadeUp 0.8s ease forwards;
+        /* --- Hero Section --- */
+        .hero {
+            margin-bottom: 120px;
         }
-        .profile h1 {
-            font-size: 56px;
-            font-weight: 600;
-            letter-spacing: 0.15em;
-            text-transform: lowercase;
-            font-variant: small-caps;
-            margin-bottom: 20px;
-            color: var(--text-main);
-            line-height: 1.1;
-        }
-        .profile .role {
-            font-size: 20px;
-            color: var(--text-main);
-            font-weight: 500;
-            margin-bottom: 24px;
-            display: flex;
+        .status-badge {
+            display: inline-flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
         }
-        .role-dot {
-            width: 8px;
-            height: 8px;
-            background: #00ff41;
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
             border-radius: 50%;
-            box-shadow: 0 0 10px #00ff41;
+            box-shadow: 0 0 10px var(--accent);
         }
-        .profile p {
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 600;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+        .hero h1 span {
+            color: var(--accent);
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+        }
+        .hero p {
             font-size: 18px;
             color: var(--text-dim);
             max-width: 600px;
-            font-weight: 300;
-            line-height: 1.7;
+            margin-bottom: 32px;
+        }
+        .hero-tags {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 12px;
+            color: var(--text-dim);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .hero-tags span {
+            color: var(--accent);
+            opacity: 0.7;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent);
+            color: #fff;
+            text-decoration: none;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: #fff;
+            text-decoration: none;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            border: 1px solid var(--border-light);
+            transition: all 0.3s;
+        }
+        .btn-secondary:hover {
+            background: var(--bg-card);
+            border-color: var(--text-dim);
         }
 
-        /* --- Заголовки --- */
+        /* --- Секции (Анимация появления) --- */
+        .section {
+            margin-bottom: 120px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
         .section-header {
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            gap: 12px;
             margin-bottom: 32px;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 16px;
+        }
+        .section-header::before {
+            content: '';
+            width: 24px;
+            height: 1px;
+            background: var(--accent);
         }
         .section-title {
             font-size: 14px;
             font-weight: 600;
-            color: var(--text-main);
+            color: var(--text-dim);
             text-transform: uppercase;
-            letter-spacing: 0.1em;
+            letter-spacing: 1px;
+        }
+        .section-title.large {
+            font-size: 32px;
+            font-family: 'Unbounded', sans-serif;
+            color: var(--text-main);
+            text-transform: none;
+            letter-spacing: 0;
         }
 
-        /* --- Карточки проектов --- */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 16px;
-            margin-bottom: 100px;
-            animation: fadeUp 1s ease 0.2s both;
-        }
-
-        .project-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 32px;
-            text-decoration: none;
-            color: inherit;
+        /* --- Таймлайн (История) --- */
+        .timeline {
             display: flex;
             flex-direction: column;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            gap: 24px;
+            border-left: 2px solid var(--border);
+            padding-left: 32px;
+            margin-left: 12px;
+        }
+        .timeline-item {
             position: relative;
-            overflow: hidden;
         }
-        .project-card:hover {
-            border-color: var(--border-hover);
-            transform: translateY(-4px);
-            background: var(--bg-card-hover);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -41px;
+            top: 6px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 2px solid var(--accent);
         }
-        .project-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 16px;
+        .timeline-year {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 14px;
+            color: var(--accent);
+            margin-bottom: 8px;
         }
-        .project-card h3 {
-            font-size: 22px;
-            font-weight: 600;
-            color: var(--text-main);
-        }
-        .project-arrow {
-            opacity: 0;
-            transform: translateX(-10px);
-            transition: all 0.3s ease;
+        .timeline-text {
+            font-size: 16px;
             color: var(--text-dim);
-        }
-        .project-card:hover .project-arrow {
-            opacity: 1;
-            transform: translateX(0);
-            color: var(--text-main);
-        }
-        .project-card p {
-            font-size: 15px;
-            color: var(--text-dim);
-            font-weight: 400;
-            line-height: 1.6;
-            margin-bottom: 24px;
-        }
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: auto;
-        }
-        .tag {
-            font-size: 12px;
-            color: var(--text-dim);
-            background: rgba(255, 255, 255, 0.05);
-            padding: 4px 12px;
-            border-radius: 6px;
-            border: 1px solid transparent;
-            transition: all 0.2s;
-        }
-        .project-card:hover .tag {
-            border-color: var(--border);
-            color: var(--text-main);
         }
 
-        /* --- Секция Услуг --- */
+        /* --- Услуги (Карточки) --- */
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 16px;
-            margin-bottom: 100px;
-            animation: fadeUp 1.2s ease 0.4s both;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
         }
-
         .service-card {
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 16px;
+            border-radius: 20px;
             padding: 32px;
-            transition: all 0.3s ease;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
         }
         .service-card:hover {
-            border-color: var(--border-hover);
-            background: var(--bg-card-hover);
+            border-color: var(--border-light);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
         }
         .service-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(139, 92, 246, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-size: 24px;
-            margin-bottom: 16px;
-            display: inline-block;
+            margin-bottom: 20px;
         }
-        .service-card h4 {
-            font-size: 18px;
+        .service-card h3 {
+            font-size: 20px;
             font-weight: 600;
             margin-bottom: 12px;
-            color: var(--text-main);
         }
         .service-card p {
             font-size: 14px;
             color: var(--text-dim);
+            margin-bottom: 24px;
             line-height: 1.6;
         }
+        .service-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: gap 0.3s;
+        }
+        .service-link:hover {
+            gap: 10px;
+        }
 
-        /* --- Блок "Связь" (Внизу) --- */
+        /* --- Преимущества --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .feature-card {
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .feature-card:hover {
+            border-color: var(--accent);
+            background: rgba(139, 92, 246, 0.05);
+        }
+        .feature-card h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .feature-card p {
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+
+        /* --- Контакты (Блок внизу) --- */
         .contact-section {
             text-align: center;
-            padding: 60px 20px;
+            padding: 80px 24px;
+            background: radial-gradient(circle at 50% 100%, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
             border: 1px solid var(--border);
-            border-radius: 20px;
-            background: linear-gradient(180deg, rgba(20,20,20,0.5) 0%, rgba(10,10,10,0.8) 100%);
-            margin-bottom: 60px;
-            animation: fadeUp 1.4s ease 0.6s both;
+            border-radius: 24px;
         }
         .contact-section h2 {
-            font-size: 28px;
-            font-weight: 600;
+            font-family: 'Unbounded', sans-serif;
+            font-size: 36px;
             margin-bottom: 16px;
         }
         .contact-section p {
             color: var(--text-dim);
-            font-size: 15px;
+            font-size: 16px;
             max-width: 500px;
             margin: 0 auto 32px;
-        }
-        .contact-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 12px 28px;
-            border-radius: 30px;
-            font-size: 15px;
-            font-weight: 500;
-            text-decoration: none;
-            transition: all 0.3s;
-        }
-        .btn-primary {
-            background: #fff;
-            color: #000;
-        }
-        .btn-primary:hover {
-            background: #e0e0e0;
-            transform: translateY(-2px);
-        }
-        .btn-secondary {
-            background: transparent;
-            color: #fff;
-            border: 1px solid var(--border-hover);
-        }
-        .btn-secondary:hover {
-            background: #1a1a1a;
-            transform: translateY(-2px);
         }
 
         /* --- Футер --- */
         footer {
+            margin-top: 60px;
             padding-top: 24px;
             border-top: 1px solid var(--border);
-            color: var(--text-dim);
-            font-size: 13px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            font-size: 13px;
+            color: var(--text-dim);
+            flex-wrap: wrap;
+            gap: 16px;
         }
         footer a {
             color: var(--text-dim);
             text-decoration: none;
             transition: color 0.2s;
-            margin-left: 10px;
         }
         footer a:hover {
-            color: var(--text-main);
-        }
-
-        /* --- Анимации --- */
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+            color: var(--accent);
         }
 
         /* --- Мобильная адаптация --- */
-        @media (max-width: 600px) {
-            .container { padding: 40px 20px; }
-            .nav { margin-bottom: 40px; }
-            .profile h1 { font-size: 38px; }
-            .profile .role { font-size: 18px; }
-            .profile p { font-size: 16px; }
-            .project-card { padding: 24px; }
-            .project-card h3 { font-size: 20px; }
-            .contact-section { padding: 40px 20px; }
-            .contact-section h2 { font-size: 24px; }
-            footer { flex-direction: column; gap: 10px; align-items: flex-start; }
-            footer a { margin-left: 0; margin-right: 10px; }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 40px; }
+            .hero p { font-size: 16px; }
+            .section-title.large { font-size: 24px; }
+            .contact-section h2 { font-size: 28px; }
+            .btn-order { padding: 10px 16px; font-size: 12px; }
+            .hero-buttons { flex-direction: column; }
+            .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
         }
     </style>
 </head>
 <body>
 
+    <div class="glow"></div>
+
     <div class="container">
         
         <!-- Навигация -->
         <nav class="nav">
-            <a href="https://t.me/eyxop" target="_blank" class="contact-link">
-                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.19-.08-.05-.19-.02-.27 0-.11.03-1.87 1.19-5.3 3.5-.5.34-.95.51-1.36.5-.45-.01-1.31-.25-1.95-.46-.78-.26-1.4-.4-1.35-.85.03-.23.36-.47 1-.72 3.91-1.7 6.52-2.82 7.83-3.37 3.72-1.54 4.5-1.81 5-1.82.11 0 .36.03.52.15.14.1.18.24.2.34.02.1.02.29 0 .44z"/></svg>
+            <div class="logo">HITOVSKY</div>
+            <div class="nav-links">
+                <a href="#about">Обо мне</a>
+                <a href="#services">Услуги</a>
+                <a href="#contacts">Контакты</a>
+            </div>
+            <a href="https://t.me/ehgod" target="_blank" class="btn-order">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"></path><path d="M22 2L15 22 11 13 2 9 22 2z"></path></svg>
                 Связаться
             </a>
         </nav>
 
-        <!-- Профиль -->
-        <section class="profile">
-            <h1>HITOVSKY</h1>
-            <div class="role">
-                <span class="role-dot"></span> Developer / 6 months experience
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                Доступен для проектов
             </div>
-            <p>Специализируюсь на Telegram API и разработке ботов. Создаю комплексные цифровые решения, автоматизирую процессы и разрабатываю индивидуальный софт под задачи людей.</p>
+            <h1>Привет, я <span>HITOVSKY</span>.</h1>
+            <p>Разрабатываю Telegram-ботов, интегрирую API и создаю Web Apps для Telegram. Превращаю идеи в готовые цифровые продукты.</p>
+            <div class="hero-tags">
+                <span>Telegram Bots</span> • <span>API Integrations</span> • <span>Web Apps</span>
+            </div>
+            <div class="hero-buttons">
+                <a href="#services" class="btn-primary">
+                    Посмотреть услуги 
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+                <a href="https://t.me/ehgod" target="_blank" class="btn-secondary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"></path><path d="M22 2L15 22 11 13 2 9 22 2z"></path></svg>
+                    Написать в Telegram
+                </a>
+            </div>
+        </section>
+
+        <!-- Обо мне (Таймлайн) -->
+        <section id="about" class="section">
+            <div class="section-header">
+                <span class="section-title">Обо мне</span>
+            </div>
+            <h2 class="section-title large" style="margin-bottom: 32px;">Моя история</h2>
+            <p style="color: var(--text-dim); margin-bottom: 40px; max-width: 700px;">
+                HITOVSKY — разработчик, который начал свой путь в Telegram-разработке с создания простых ботов. За 6 месяцев я освоил работу с API, Telegram Stars и Web Apps, создав несколько успешных проектов.
+            </p>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">Начало</div>
+                    <div class="timeline-text">Первые шаги в разработке Telegram-ботов на Python и aiogram.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">Развитие</div>
+                    <div class="timeline-text">Освоение API-интеграций, баз данных и платёжных систем (Telegram Stars).</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">Проекты</div>
+                    <div class="timeline-text">Создание HitSearch, Hit-AI и HitStars. Переход к Web Apps и сложным интеграциям.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">Сейчас</div>
+                    <div class="timeline-text">Продолжаю развивать свои проекты и открыт к новым заказам.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Услуги (Карточки) -->
+        <section id="services" class="section">
+            <div class="section-header">
+                <span class="section-title">Услуги</span>
+            </div>
+            <h2 class="section-title large" style="margin-bottom: 32px;">Что я делаю</h2>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🤖</div>
+                    <h3>Telegram-боты</h3>
+                    <p>Разработка ботов любой сложности: от простых утилит до сложных систем с оплатой, базами данных и Web Apps.</p>
+                    <a href="https://t.me/ehgod" target="_blank" class="service-link">Заказать бота →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <h3>API Интеграции</h3>
+                    <p>Подключение к любым сервисам, парсинг данных, автоматизация процессов и взаимодействие с внешними API.</p>
+                    <a href="https://t.me/ehgod" target="_blank" class="service-link">Обсудить интеграцию →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💻</div>
+                    <h3>Web Apps для Telegram</h3>
+                    <p>Создание встроенных веб-приложений для Telegram (Mini Apps) с удобным интерфейсом и оплатой.</p>
+                    <a href="https://t.me/ehgod" target="_blank" class="service-link">Заказать Web App →</a>
+                </div>
+            </div>
         </section>
 
         <!-- Проекты -->
-        <main>
+        <section class="section">
             <div class="section-header">
-                <div class="section-title">Проекты</div>
+                <span class="section-title">Проекты</span>
             </div>
+            <h2 class="section-title large" style="margin-bottom: 32px;">Мои проекты</h2>
             
-            <div class="projects-grid">
-                <!-- HitSearch -->
-                <a href="https://t.me/HitSearchDB" target="_blank" class="project-card">
-                    <div class="project-header">
-                        <h3>HitSearch</h3>
-                        <svg class="project-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </div>
-                    <p>Система универсального поиска информации по открытым источникам и внутренней базе данных. Быстрый доступ к цифровому досье.</p>
-                    <div class="project-tags">
-                        <span class="tag">Telegram Bot</span>
-                        <span class="tag">OSINT</span>
-                        <span class="tag">Data Parsing</span>
-                    </div>
-                </a>
-
-                <!-- Hit-AI -->
-                <a href="https://t.me/HitAI_info" target="_blank" class="project-card">
-                    <div class="project-header">
-                        <h3>Hit-AI</h3>
-                        <svg class="project-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </div>
-                    <p>Telegram-бот с ИИ, объединяющий несколько AI-провайдеров в единую цепочку. Сам определяет тип задачи, выбирает модель и переключается на резерв при сбоях. Понимает текст, изображения и голос.</p>
-                    <div class="project-tags">
-                        <span class="tag">AI Routing</span>
-                        <span class="tag">Multi-Model</span>
-                        <span class="tag">Vision & Voice</span>
-                    </div>
-                </a>
-
-                <!-- HitStars -->
-                <a href="https://t.me/HitStarsNFT_bot" target="_blank" class="project-card">
-                    <div class="project-header">
-                        <h3>HitStars</h3>
-                        <svg class="project-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </div>
-                    <p>Партнёрский экосистемный бот для управления цифровыми активами. Покупка звёзд, NFT, аренда юзернеймов и анонимных номеров. Встроенный Web App для удобного выбора и оплаты.</p>
-                    <div class="project-tags">
-                        <span class="tag">Telegram Stars</span>
-                        <span class="tag">Web App</span>
-                        <span class="tag">NFT & Usernames</span>
-                    </div>
-                </a>
-            </div>
-
-            <!-- Услуги -->
-            <div class="section-header">
-                <div class="section-title">Индивидуальная разработка</div>
-            </div>
             <div class="services-grid">
                 <div class="service-card">
-                    <span class="service-icon">🤖</span>
-                    <h4>Telegram Боты</h4>
-                    <p>Разработка ботов любой сложности: от простых утилит до сложных систем с Web App, оплатой и базами данных.</p>
+                    <div class="service-icon">🕵️</div>
+                    <h3>HitSearch</h3>
+                    <p>Система универсального поиска информации по открытым источникам и внутренней базе данных.</p>
+                    <a href="https://t.me/HitSearchDB" target="_blank" class="service-link">Открыть бота →</a>
                 </div>
                 <div class="service-card">
-                    <span class="service-icon">⚡</span>
-                    <h4>API Интеграции</h4>
-                    <p>Подключение к любым сервисам, парсинг данных, настройка автоматических сценариев и взаимодействие с внешними API.</p>
+                    <div class="service-icon">🧠</div>
+                    <h3>Hit-AI</h3>
+                    <p>Telegram-бот с ИИ, объединяющий несколько AI-провайдеров в единую цепочку. Понимает текст, изображения и голос.</p>
+                    <a href="https://t.me/HitAi_info" target="_blank" class="service-link">Информация →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⭐</div>
+                    <h3>HitStars</h3>
+                    <p>Партнёрский бот для покупки звёзд, NFT, аренды юзернеймов и анонимных номеров с встроенным Web App.</p>
+                    <a href="https://t.me/HitStarsNFT_bot" target="_blank" class="service-link">Открыть бота →</a>
                 </div>
             </div>
+        </section>
 
-            <!-- Контакты (внизу) -->
-            <section class="contact-section">
-                <h2>Обсудить проект</h2>
-                <p>По всем вопросам разработки, уточнения деталей, стоимости и оплаты — пишите в личные сообщения. Все обсуждается индивидуально.</p>
-                <div class="contact-buttons">
-                    <a href="https://t.me/eyxop" target="_blank" class="btn btn-primary">
-                        <svg viewBox="0 0 24 24" style="width: 18px; height: 18px; fill: currentColor;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.19-.08-.05-.19-.02-.27 0-.11.03-1.87 1.19-5.3 3.5-.5.34-.95.51-1.36.5-.45-.01-1.31-.25-1.95-.46-.78-.26-1.4-.4-1.35-.85.03-.23.36-.47 1-.72 3.91-1.7 6.52-2.82 7.83-3.37 3.72-1.54 4.5-1.81 5-1.82.11 0 .36.03.52.15.14.1.18.24.2.34.02.1.02.29 0 .44z"/></svg>
-                        @eyxop
-                    </a>
-                    <a href="https://t.me/ehgod" target="_blank" class="btn btn-secondary">
-                        @ehgod
-                    </a>
+        <!-- Преимущества -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-title">Преимущества</span>
+            </div>
+            <h2 class="section-title large" style="margin-bottom: 32px;">Почему выбирают меня</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4>Индивидуальный подход</h4>
+                    <p>Каждый проект обсуждается лично и делается под ваши задачи.</p>
                 </div>
-            </section>
-        </main>
+                <div class="feature-card">
+                    <h4>Внимание к деталям</h4>
+                    <p>Аккуратная работа над каждым элементом кода и интерфейса.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Современные технологии</h4>
+                    <p>Использую актуальные решения: aiogram 3, Telethon, Web Apps.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Прямая связь</h4>
+                    <p>Возможность напрямую обсудить заказ и детали реализации.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Контакты -->
+        <section id="contacts" class="contact-section section">
+            <h2>Есть идея?</h2>
+            <p>Если тебя заинтересовали мои услуги или есть интересный проект — напиши мне в Telegram. Обсудим детали и найдём подходящее решение.</p>
+            <a href="https://t.me/ehgod" target="_blank" class="btn-primary" style="display: inline-flex;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"></path><path d="M22 2L15 22 11 13 2 9 22 2z"></path></svg>
+                Написать @ehgod
+            </a>
+        </section>
 
         <!-- Футер -->
         <footer>
-            <span>&copy; 2026 HITOVSKY</span>
+            <span>&copy; 2026 HITOVSKY. Built with code & neon.</span>
             <div>
-                <a href="https://t.me/eyxop" target="_blank">@eyxop</a>
+                <a href="https://t.me/+Bddiu90IAKc0YmYy" target="_blank">Telegram Канал</a> · 
                 <a href="https://t.me/ehgod" target="_blank">@ehgod</a>
             </div>
         </footer>
     </div>
+
+    <!-- Скрипт для анимации появления секций -->
+    <script>
+        const sections = document.querySelectorAll('.section');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
 
 </body>
 </html>
