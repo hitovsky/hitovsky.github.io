@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HITOVSKY | Developer</title>
+    <title>HITOVSKY | Developer & OSINT</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Unbounded:wght@400;600;700&display=swap" rel="stylesheet">
@@ -20,11 +20,7 @@
             --snow-color: rgba(255, 255, 255, 0.8);
         }
 
-        * { 
-            margin: 0; 
-            padding: 0; 
-            box-sizing: border-box; 
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             background-color: var(--bg);
@@ -34,440 +30,229 @@
             -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
             position: relative;
+            min-height: 100vh;
         }
 
-        /* --- Снегопад на фоне --- */
+        /* --- Снегопад --- */
         .snow-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
-        .snow-bg::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 50% 0%, rgba(150, 160, 170, 0.05) 0%, transparent 70%);
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0; overflow: hidden;
         }
         .snowflake {
-            position: absolute;
-            top: -10px;
-            background: var(--snow-color);
-            border-radius: 50%;
-            filter: blur(1.5px);
-            opacity: 0.6;
+            position: absolute; top: -10px; background: var(--snow-color);
+            border-radius: 50%; filter: blur(1.5px); opacity: 0.6;
             animation: fall linear infinite;
         }
-        @keyframes fall {
-            to {
-                transform: translateY(100vh) rotate(360deg);
-            }
-        }
+        @keyframes fall { to { transform: translateY(100vh) rotate(360deg); } }
 
-        /* --- Контент --- */
         .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 40px 24px;
-            position: relative;
-            z-index: 1;
+            max-width: 1100px; margin: 0 auto; padding: 40px 24px;
+            position: relative; z-index: 1;
         }
 
         /* --- Навигация --- */
         .nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 0;
-            margin-bottom: 80px;
-            border-bottom: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 0; margin-bottom: 60px; border-bottom: 1px solid var(--border);
         }
         .logo {
-            font-family: 'Unbounded', sans-serif;
-            font-weight: 700;
-            font-size: 20px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: var(--accent);
+            font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 20px;
+            letter-spacing: 1px; text-transform: uppercase; color: var(--accent);
             text-shadow: 0 0 20px var(--accent-glow);
         }
-        .nav-links {
-            display: flex;
-            gap: 32px;
-            font-size: 14px;
-            color: var(--text-dim);
-        }
-        .nav-links a {
-            color: inherit;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-        .nav-links a:hover {
-            color: var(--text-main);
-        }
+        .nav-links { display: flex; gap: 32px; font-size: 14px; color: var(--text-dim); }
+        .nav-links a { color: inherit; text-decoration: none; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--text-main); }
+        
         .btn-order {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: transparent;
-            color: var(--text-main);
-            text-decoration: none;
-            padding: 10px 20px;
-            border: 1px solid var(--border-hover);
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(4px);
+            display: inline-flex; align-items: center; gap: 8px; background: transparent;
+            color: var(--text-main); text-decoration: none; padding: 10px 20px;
+            border: 1px solid var(--border-hover); border-radius: 8px; font-size: 14px;
+            font-weight: 500; transition: all 0.3s ease; backdrop-filter: blur(4px);
+            white-space: nowrap;
         }
-        .btn-order:hover {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: var(--text-main);
-        }
+        .btn-order:hover { background: rgba(255, 255, 255, 0.05); border-color: var(--text-main); }
 
         /* --- Hero Section --- */
-        .hero {
-            margin-bottom: 120px;
-        }
+        .hero { margin-bottom: 100px; }
         .status-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--border);
-            color: var(--text-dim);
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-bottom: 24px;
-            backdrop-filter: blur(4px);
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
+            color: var(--text-dim); padding: 6px 16px; border-radius: 20px;
+            font-size: 11px; font-weight: 500; text-transform: uppercase;
+            letter-spacing: 1.5px; margin-bottom: 24px; backdrop-filter: blur(4px);
         }
         .status-dot {
-            width: 6px;
-            height: 6px;
-            background: #a0a8b0;
-            border-radius: 50%;
+            width: 6px; height: 6px; background: #a0a8b0; border-radius: 50%;
             box-shadow: 0 0 8px rgba(160, 168, 176, 0.8);
         }
         .hero h1 {
-            font-size: 64px;
-            font-weight: 600;
-            line-height: 1.1;
-            margin-bottom: 24px;
-            letter-spacing: -0.02em;
-            color: #fff;
+            font-size: 56px; font-weight: 600; line-height: 1.1; margin-bottom: 24px;
+            letter-spacing: -0.02em; color: #fff;
         }
         .hero h1 span {
-            font-family: 'Unbounded', sans-serif;
-            font-weight: 700;
-            color: var(--accent);
-            text-shadow: 0 0 30px var(--accent-glow);
+            font-family: 'Unbounded', sans-serif; font-weight: 700;
+            color: var(--accent); text-shadow: 0 0 30px var(--accent-glow);
         }
         .hero p {
-            font-size: 18px;
-            color: var(--text-dim);
-            max-width: 600px;
-            margin-bottom: 32px;
+            font-size: 18px; color: var(--text-dim); max-width: 600px; margin-bottom: 32px;
         }
         .hero-tags {
-            font-family: 'Unbounded', sans-serif;
-            font-size: 11px;
-            color: var(--text-dim);
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 40px;
-            display: flex;
-            gap: 16px;
-            flex-wrap: wrap;
+            font-family: 'Unbounded', sans-serif; font-size: 11px; color: var(--text-dim);
+            letter-spacing: 2px; text-transform: uppercase; margin-bottom: 40px;
+            display: flex; gap: 16px; flex-wrap: wrap;
         }
-        .hero-tags span {
-            color: var(--accent);
-            opacity: 0.6;
-        }
-        .hero-buttons {
-            display: flex;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-        .btn-primary {
-            display: inline-flex;
+        .hero-tags span { color: var(--accent); opacity: 0.6; }
+        
+        .hero-buttons { 
+            display: flex; 
+            gap: 16px; 
+            flex-wrap: wrap; 
             align-items: center;
-            gap: 8px;
-            background: rgba(255, 255, 255, 0.05);
-            color: #fff;
-            text-decoration: none;
-            padding: 16px 32px;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 500;
-            border: 1px solid var(--border-hover);
-            transition: all 0.3s;
-            backdrop-filter: blur(4px);
+        }
+        
+        .btn-primary {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            background: rgba(255, 255, 255, 0.05); color: #fff; text-decoration: none;
+            padding: 16px 32px; border-radius: 8px; font-size: 16px; font-weight: 500;
+            border: 1px solid var(--border-hover); transition: all 0.3s; backdrop-filter: blur(4px);
+            white-space: nowrap;
         }
         .btn-primary:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: var(--text-main);
+            background: rgba(255, 255, 255, 0.1); border-color: var(--text-main);
             transform: translateY(-2px);
         }
         .btn-secondary {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px; 
             background: transparent;
-            color: var(--text-dim);
-            text-decoration: none;
-            padding: 16px 32px;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 500;
-            border: 1px solid transparent;
-            transition: all 0.3s;
+            color: var(--accent); text-decoration: none; padding: 16px 32px;
+            border-radius: 8px; font-size: 16px; font-weight: 500;
+            border: 1px solid var(--border); transition: all 0.3s;
+            white-space: nowrap;
         }
-        .btn-secondary:hover {
-            color: var(--text-main);
-        }
+        .btn-secondary:hover { color: #fff; border-color: var(--text-main); }
 
         /* --- Секции --- */
         .section {
-            margin-bottom: 120px;
+            margin-bottom: 100px;
+        }
+        
+        /* Анимация: по умолчанию блоки видимы. Если JS работает, он добавит .js-enabled и скроет их */
+        .js-enabled .section {
             opacity: 0;
             transform: translateY(40px);
             transition: opacity 0.8s ease, transform 0.8s ease;
         }
-        .section.visible {
+        .js-enabled .section.visible {
             opacity: 1;
             transform: translateY(0);
         }
-        .section-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 32px;
-        }
-        .section-header::before {
-            content: '';
-            width: 24px;
-            height: 1px;
-            background: var(--accent);
-            opacity: 0.5;
-        }
+
+        .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+        .section-header::before { content: ''; width: 24px; height: 1px; background: var(--accent); opacity: 0.5; }
         .section-title {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-dim);
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
+            font-size: 13px; font-weight: 600; color: var(--text-dim);
+            text-transform: uppercase; letter-spacing: 1.5px;
         }
         .section-title.large {
-            font-size: 32px;
-            font-family: 'Unbounded', sans-serif;
-            color: var(--text-main);
-            text-transform: none;
-            letter-spacing: 0;
+            font-size: 32px; font-family: 'Unbounded', sans-serif; color: var(--text-main);
+            text-transform: none; letter-spacing: 0; margin-bottom: 32px;
         }
 
         /* --- Таймлайн --- */
         .timeline {
-            display: flex;
-            flex-direction: column;
-            gap: 32px;
-            border-left: 1px solid var(--border);
-            padding-left: 32px;
-            margin-left: 12px;
+            display: flex; flex-direction: column; gap: 32px;
+            border-left: 1px solid var(--border); padding-left: 32px; margin-left: 12px;
         }
-        .timeline-item {
-            position: relative;
-        }
+        .timeline-item { position: relative; }
         .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -37px;
-            top: 6px;
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: var(--accent);
+            content: ''; position: absolute; left: -37px; top: 6px;
+            width: 9px; height: 9px; border-radius: 50%; background: var(--accent);
             box-shadow: 0 0 12px var(--accent-glow);
         }
         .timeline-year {
-            font-family: 'Unbounded', sans-serif;
-            font-size: 13px;
-            color: var(--accent);
-            margin-bottom: 8px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            font-family: 'Unbounded', sans-serif; font-size: 13px; color: var(--accent);
+            margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;
         }
-        .timeline-text {
-            font-size: 16px;
-            color: var(--text-dim);
-        }
+        .timeline-text { font-size: 16px; color: var(--text-dim); }
 
         /* --- Карточки --- */
         .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 20px;
         }
         .service-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 32px;
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            position: relative;
-            backdrop-filter: blur(8px);
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 16px; padding: 32px; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative; backdrop-filter: blur(8px); display: flex; flex-direction: column;
         }
         .service-card:hover {
-            border-color: var(--border-hover);
-            transform: translateY(-4px);
+            border-color: var(--border-hover); transform: translateY(-4px);
             background: rgba(30, 30, 38, 0.8);
         }
         .service-icon {
-            width: 48px;
-            height: 48px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            margin-bottom: 20px;
+            width: 48px; height: 48px; background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border); border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; margin-bottom: 20px;
         }
-        .service-card h3 {
-            font-size: 20px;
-            font-weight: 600;
-            margin-bottom: 12px;
-            color: #fff;
-        }
-        .service-card p {
-            font-size: 14px;
-            color: var(--text-dim);
-            margin-bottom: 24px;
-            line-height: 1.6;
+        .service-card h3 { font-size: 20px; font-weight: 600; margin-bottom: 12px; color: #fff; }
+        .service-card p { font-size: 14px; color: var(--text-dim); margin-bottom: 24px; line-height: 1.6; flex-grow: 1; }
+        .service-price {
+            font-family: 'Unbounded', sans-serif; font-size: 18px; color: var(--accent);
+            font-weight: 600; margin-bottom: 16px;
         }
         .service-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            color: var(--accent);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            transition: gap 0.3s;
+            display: inline-flex; align-items: center; gap: 6px;
+            color: var(--accent); text-decoration: none; font-size: 14px;
+            font-weight: 500; transition: gap 0.3s;
         }
-        .service-link:hover {
-            gap: 10px;
-            color: #fff;
-        }
+        .service-link:hover { gap: 10px; color: #fff; }
 
         /* --- Преимущества --- */
         .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;
         }
         .feature-card {
-            background: transparent;
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 32px 24px;
-            text-align: center;
-            transition: all 0.3s;
-            backdrop-filter: blur(4px);
+            background: transparent; border: 1px solid var(--border); border-radius: 16px;
+            padding: 32px 24px; text-align: center; transition: all 0.3s; backdrop-filter: blur(4px);
         }
-        .feature-card:hover {
-            border-color: var(--border-hover);
-            background: rgba(255, 255, 255, 0.02);
-        }
-        .feature-card h4 {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 8px;
-            color: #fff;
-        }
-        .feature-card p {
-            font-size: 13px;
-            color: var(--text-dim);
-        }
+        .feature-card:hover { border-color: var(--border-hover); background: rgba(255, 255, 255, 0.02); }
+        .feature-card h4 { font-size: 16px; font-weight: 600; margin-bottom: 8px; color: #fff; }
+        .feature-card p { font-size: 13px; color: var(--text-dim); }
 
         /* --- Контакты --- */
         .contact-section {
-            text-align: center;
-            padding: 80px 24px;
-            background: rgba(20, 20, 25, 0.5);
-            border: 1px solid var(--border);
-            border-radius: 24px;
-            backdrop-filter: blur(8px);
+            text-align: center; padding: 60px 24px; background: rgba(20, 20, 25, 0.5);
+            border: 1px solid var(--border); border-radius: 24px; backdrop-filter: blur(8px);
+            margin-bottom: 60px;
         }
-        .contact-section h2 {
-            font-family: 'Unbounded', sans-serif;
-            font-size: 36px;
-            margin-bottom: 16px;
-            color: #fff;
-        }
-        .contact-section p {
-            color: var(--text-dim);
-            font-size: 16px;
-            max-width: 500px;
-            margin: 0 auto 32px;
-        }
+        .contact-section h2 { font-family: 'Unbounded', sans-serif; font-size: 32px; margin-bottom: 16px; color: #fff; }
+        .contact-section p { color: var(--text-dim); font-size: 16px; max-width: 500px; margin: 0 auto 32px; }
 
         /* --- Футер --- */
         footer {
-            margin-top: 60px;
-            padding-top: 24px;
-            border-top: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 13px;
-            color: var(--text-dim);
-            flex-wrap: wrap;
-            gap: 16px;
+            padding-top: 24px; border-top: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 13px; color: var(--text-dim); flex-wrap: wrap; gap: 16px;
         }
-        footer a {
-            color: var(--text-dim);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-        footer a:hover {
-            color: #fff;
-        }
-
-        /* --- Снежинки (новогодние детали) --- */
-        .snowflake-icon {
-            position: absolute;
-            color: rgba(255, 255, 255, 0.1);
-            font-size: 20px;
-            pointer-events: none;
-            animation: float 6s ease-in-out infinite;
-        }
-        @keyframes float {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-10px) rotate(10deg); }
-        }
+        footer a { color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
+        footer a:hover { color: #fff; }
 
         /* --- Мобильная адаптация --- */
         @media (max-width: 768px) {
+            .nav { flex-direction: column; gap: 16px; align-items: flex-start; }
             .nav-links { display: none; }
-            .hero h1 { font-size: 40px; }
-            .hero p { font-size: 16px; }
+            .hero h1 { font-size: 36px; }
+            .hero p { font-size: 15px; }
             .section-title.large { font-size: 24px; }
-            .contact-section h2 { font-size: 28px; }
-            .btn-order { padding: 8px 14px; font-size: 12px; }
-            .hero-buttons { flex-direction: column; }
-            .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+            .contact-section h2 { font-size: 24px; }
+            .btn-order { padding: 10px 16px; font-size: 13px; width: 100%; justify-content: center; }
+            
+            .hero-buttons { flex-direction: column; width: 100%; gap: 12px; }
+            .btn-primary, .btn-secondary { width: 100%; padding: 14px 20px; font-size: 15px; }
+            
+            .service-card { padding: 24px; }
         }
     </style>
 </head>
@@ -487,7 +272,6 @@
                 <a href="#contacts">Контакты</a>
             </div>
             <a href="https://t.me/ehgod" target="_blank" class="btn-order">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"></path><path d="M22 2L15 22 11 13 2 9 22 2z"></path></svg>
                 Связаться
             </a>
         </nav>
@@ -499,18 +283,16 @@
                 Доступен для проектов
             </div>
             <h1>Привет, я <span>HITOVSKY</span>.</h1>
-            <p>Разрабатываю Telegram-ботов, интегрирую API и создаю Web Apps для Telegram. Превращаю идеи в готовые цифровые продукты.</p>
+            <p>Разрабатываю Telegram-ботов, интегрирую API и создаю Web Apps. А также занимаюсь OSINT-услугами (сбор информации, досье).</p>
             <div class="hero-tags">
-                <span>Telegram Bots</span> • <span>API Integrations</span> • <span>Web Apps</span>
+                <span>Telegram Bots</span> • <span>API</span> • <span>OSINT</span>
             </div>
             <div class="hero-buttons">
                 <a href="#services" class="btn-primary">
-                    Посмотреть услуги 
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    Посмотреть услуги
                 </a>
-                <a href="https://t.me/ehgod" target="_blank" class="btn-secondary">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"></path><path d="M22 2L15 22 11 13 2 9 22 2z"></path></svg>
-                    Написать в Telegram
+                <a href="https://t.me/+Bddiu90IAKc0YmYy" target="_blank" class="btn-secondary">
+                    Мой ТГК
                 </a>
             </div>
         </section>
@@ -520,9 +302,9 @@
             <div class="section-header">
                 <span class="section-title">Обо мне</span>
             </div>
-            <h2 class="section-title large" style="margin-bottom: 32px;">Моя история</h2>
-            <p style="color: var(--text-dim); margin-bottom: 40px; max-width: 700px;">
-                HITOVSKY — разработчик, который начал свой путь в Telegram-разработке 6 месяцев назад. За это время я освоил создание ботов, API-интеграции и Web Apps, запустив несколько успешных проектов.
+            <h2 class="section-title large">Моя история</h2>
+            <p style="color: var(--text-dim); margin-bottom: 40px; max-width: 700px; font-size: 16px;">
+                HITOVSKY — разработчик, который начал свой путь в Telegram-разработке 6 месяцев назад. За это время я освоил создание ботов, API-интеграции и Web Apps, а также углубился в OSINT.
             </p>
             
             <div class="timeline">
@@ -532,11 +314,11 @@
                 </div>
                 <div class="timeline-item">
                     <div class="timeline-year">Развитие</div>
-                    <div class="timeline-text">Освоение API-интеграций, баз данных и платёжных систем (Telegram Stars).</div>
+                    <div class="timeline-text">Освоение API-интеграций, баз данных и платёжных систем.</div>
                 </div>
                 <div class="timeline-item">
-                    <div class="timeline-year">Проекты</div>
-                    <div class="timeline-text">Создание HitSearch, Hit-AI и HitStars. Переход к Web Apps и сложным интеграциям.</div>
+                    <div class="timeline-year">OSINT</div>
+                    <div class="timeline-text">Углубление в OSINT: сбор досье и анализ данных.</div>
                 </div>
                 <div class="timeline-item">
                     <div class="timeline-year">Сейчас</div>
@@ -550,26 +332,35 @@
             <div class="section-header">
                 <span class="section-title">Услуги</span>
             </div>
-            <h2 class="section-title large" style="margin-bottom: 32px;">Что я делаю</h2>
+            <h2 class="section-title large">Что я делаю</h2>
             
             <div class="services-grid">
                 <div class="service-card">
                     <div class="service-icon">🤖</div>
                     <h3>Telegram-боты</h3>
-                    <p>Разработка ботов любой сложности: от простых утилит до сложных систем с оплатой, базами данных и Web Apps.</p>
+                    <p>Разработка ботов любой сложности: от простых утилит до сложных систем с оплатой и Web Apps.</p>
                     <a href="https://t.me/ehgod" target="_blank" class="service-link">Заказать бота →</a>
                 </div>
                 <div class="service-card">
                     <div class="service-icon">⚡</div>
                     <h3>API Интеграции</h3>
-                    <p>Подключение к любым сервисам, парсинг данных, автоматизация процессов и взаимодействие с внешними API.</p>
-                    <a href="https://t.me/ehgod" target="_blank" class="service-link">Обсудить интеграцию →</a>
+                    <p>Подключение к любым сервисам, парсинг данных и автоматизация процессов.</p>
+                    <a href="https://t.me/ehgod" target="_blank" class="service-link">Обсудить →</a>
                 </div>
                 <div class="service-card">
                     <div class="service-icon">💻</div>
-                    <h3>Web Apps для Telegram</h3>
-                    <p>Создание встроенных веб-приложений для Telegram (Mini Apps) с удобным интерфейсом и оплатой.</p>
-                    <a href="https://t.me/ehgod" target="_blank" class="service-link">Заказать Web App →</a>
+                    <h3>Web Apps</h3>
+                    <p>Создание встроенных веб-приложений для Telegram (Mini Apps) с удобным интерфейсом.</p>
+                    <a href="https://t.me/ehgod" target="_blank" class="service-link">Заказать →</a>
+                </div>
+                
+                <!-- OSINT -->
+                <div class="service-card" style="border-color: var(--border-hover);">
+                    <div class="service-icon">🕵️</div>
+                    <h3>OSINT Услуги</h3>
+                    <p>Сбор и анализ информации из открытых источников. Составление подробных досье на людей или аккаунты.</p>
+                    <div class="service-price">300 ₽</div>
+                    <a href="https://t.me/ehgod" target="_blank" class="service-link">Заказать досье →</a>
                 </div>
             </div>
         </section>
@@ -579,80 +370,42 @@
             <div class="section-header">
                 <span class="section-title">Проекты</span>
             </div>
-            <h2 class="section-title large" style="margin-bottom: 32px;">Мои проекты</h2>
+            <h2 class="section-title large">Мои проекты</h2>
             
             <div class="services-grid">
                 <div class="service-card">
-                    <div class="service-icon">🕵️</div>
-                    <h3>HitSearch</h3>
-                    <p>Система универсального поиска информации по открытым источникам и внутренней базе данных.</p>
-                    <a href="https://t.me/HitSearchDB" target="_blank" class="service-link">Открыть бота →</a>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">🧠</div>
-                    <h3>Hit-AI</h3>
-                    <p>Telegram-бот с ИИ, объединяющий несколько AI-провайдеров в единую цепочку. Понимает текст, изображения и голос.</p>
-                    <a href="https://t.me/HitAi_info" target="_blank" class="service-link">Информация →</a>
-                </div>
-                <div class="service-card">
                     <div class="service-icon">⭐</div>
                     <h3>HitStars</h3>
-                    <p>Партнёрский бот для покупки звёзд, NFT, аренды юзернеймов и анонимных номеров с встроенным Web App.</p>
+                    <p>Партнёрский бот для покупки звёзд, NFT, аренды юзернеймов и анонимных номеров с Web App.</p>
                     <a href="https://t.me/HitStarsNFT_bot" target="_blank" class="service-link">Открыть бота →</a>
                 </div>
             </div>
         </section>
 
-        <!-- Преимущества -->
-        <section class="section">
-            <div class="section-header">
-                <span class="section-title">Преимущества</span>
-            </div>
-            <h2 class="section-title large" style="margin-bottom: 32px;">Почему выбирают меня</h2>
-            
-            <div class="features-grid">
-                <div class="feature-card">
-                    <h4>Индивидуальный подход</h4>
-                    <p>Каждый проект обсуждается лично и делается под ваши задачи.</p>
-                </div>
-                <div class="feature-card">
-                    <h4>Внимание к деталям</h4>
-                    <p>Аккуратная работа над каждым элементом кода и интерфейса.</p>
-                </div>
-                <div class="feature-card">
-                    <h4>Современные технологии</h4>
-                    <p>Использую актуальные решения: aiogram 3, Telethon, Web Apps.</p>
-                </div>
-                <div class="feature-card">
-                    <h4>Прямая связь</h4>
-                    <p>Возможность напрямую обсудить заказ и детали реализации.</p>
-                </div>
-            </div>
-        </section>
-
         <!-- Контакты -->
-        <section id="contacts" class="contact-section section">
+        <section id="contacts" class="contact-section">
             <h2>Есть идея? ❄️</h2>
-            <p>Если тебя заинтересовали мои услуги или есть интересный проект — напиши мне в Telegram. Обсудим детали и найдём подходящее решение.</p>
-            <a href="https://t.me/ehgod" target="_blank" class="btn-primary" style="display: inline-flex;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"></path><path d="M22 2L15 22 11 13 2 9 22 2z"></path></svg>
+            <p>Напиши мне в Telegram. Обсудим детали и найдём подходящее решение.</p>
+            <a href="https://t.me/ehgod" target="_blank" class="btn-primary" style="display: inline-flex; margin: 0 auto;">
                 Написать @ehgod
             </a>
         </section>
 
         <!-- Футер -->
         <footer>
-            <span>&copy; 2026 HITOVSKY. Built with code & winter vibes. ❄️</span>
-            <div>
-                <a href="https://t.me/+Bddiu90IAKc0YmYy" target="_blank">Telegram Канал</a> · 
+            <span>&copy; 2026 HITOVSKY ❄️</span>
+            <div style="display: flex; gap: 16px;">
+                <a href="https://t.me/+Bddiu90IAKc0YmYy" target="_blank">ТГК</a>
                 <a href="https://t.me/ehgod" target="_blank">@ehgod</a>
             </div>
         </footer>
     </div>
 
-    <!-- Скрипт для снегопада и анимации секций -->
+    <!-- Скрипт для анимации и снегопада -->
     <script>
-        // Анимация появления секций
+        // 1. Безопасная анимация появления
+        document.body.classList.add('js-enabled');
+
         const sections = document.querySelectorAll('.section');
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -661,12 +414,18 @@
                     observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.1 });
-        sections.forEach(section => observer.observe(section));
+        }, { 
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px" 
+        });
 
-        // Генерация снегопада
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // 2. Снегопад
         const snowBg = document.getElementById('snowBg');
-        const snowflakeCount = 50; // Количество снежинок
+        const snowflakeCount = 40;
 
         for (let i = 0; i < snowflakeCount; i++) {
             const snowflake = document.createElement('div');
